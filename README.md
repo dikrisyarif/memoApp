@@ -4,6 +4,18 @@ Mobile application for digital internal memos, multi-tier sequential approvals, 
 
 ---
 
+## Screenshots
+
+| 1. Dashboard & Queues | 2. Memo Type Selector | 3. AI Receipt Extraction (1) | 4. AI Receipt Extraction (2) |
+| :---: | :---: | :---: | :---: |
+| ![Dashboard](docs/screenshots/Dashboard.jpeg) | ![Memo Type](docs/screenshots/Memo%20Type.jpeg) | ![AI Extraction 1](docs/screenshots/Extraksi%20AI%201.jpeg) | ![AI Extraction 2](docs/screenshots/Extraksi%20AI%202.jpeg) |
+
+| 5. Multi-Receipt Summary | 6. Audit Mismatch Flag | 7. Sequential Approval Line |
+| :---: | :---: | :---: |
+| ![AI Extraction 3](docs/screenshots/Extraksi%20AI%203.jpeg) | ![Audit Flag](docs/screenshots/Validasi%20Nominal%20AI.jpeg) | ![Line Approval](docs/screenshots/Line%20Approval.jpeg) |
+
+---
+
 ## Key Features
 
 ### 1. Registry-Driven Multi-Memo Architecture
@@ -32,6 +44,8 @@ Mobile application for digital internal memos, multi-tier sequential approvals, 
 MemoApp/
 ├── App.js
 ├── app.json
+├── docs/
+│   └── screenshots/                     # Real device UI captures
 ├── src/
 │   ├── components/
 │   │   ├── ApprovalTracking.js          # Vertical multi-step approval timeline
