@@ -6,6 +6,7 @@ import { C, Shadow, Radius } from '../utils/theme';
 import { Badge, Section, Divider } from '../components/UI';
 import ApprovalTracking from '../components/ApprovalTracking';
 import AttachmentManager from '../components/AttachmentManager';
+import ReimbursementDetailCard from '../components/ReimbursementDetailCard';
 
 export default function MemoDetailScreen({ route }) {
   const { memoId } = route.params;
@@ -47,6 +48,8 @@ export default function MemoDetailScreen({ route }) {
           </View>
         ) : null}
       </View>
+
+      {memo.memoType === 'reimbursement' && <ReimbursementDetailCard data={memo.reimbursement} />}
 
       {/* ── APPROVAL TRACKING ── */}
       <Text style={s.sectionLabel}>APPROVAL TRACKING</Text>

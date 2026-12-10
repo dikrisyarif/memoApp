@@ -5,11 +5,9 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "android": {
       "package": "com.binzik.memoapp",
       "versionCode": 1,
-      "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon-192.png",
         "backgroundColor": "#1A56DB"
@@ -20,7 +18,8 @@
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.READ_MEDIA_VIDEO",
         "android.permission.READ_MEDIA_AUDIO",
-        "android.permission.INTERNET"
+        "android.permission.INTERNET",
+        "android.permission.CAMERA"
       ]
     },
     "plugins": [
@@ -29,6 +28,16 @@
         "expo-file-system",
         {
           "photosPermission": "Izinkan akses galeri untuk upload lampiran"
+        }
+      ],
+      "expo-sharing",
+      "expo-status-bar",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Izinkan akses kamera untuk mengambil foto struk reimbursement",
+          "photosPermission": "Izinkan akses galeri untuk memilih foto struk"
         }
       ]
     ],

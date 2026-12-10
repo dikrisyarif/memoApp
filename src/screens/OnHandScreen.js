@@ -10,6 +10,7 @@ import { C, Colors, Shadow, Radius } from '../utils/theme';
 import { Section, Divider, SectionTitle, GhostBtn, PrimaryBtn, DangerBtn, BottomSheet } from '../components/UI';
 import ApprovalTracking from '../components/ApprovalTracking';
 import AttachmentManager from '../components/AttachmentManager';
+import ReimbursementDetailCard from '../components/ReimbursementDetailCard';
 
 export default function OnHandScreen({ route, navigation }) {
   const { memoId } = route.params;
@@ -121,6 +122,8 @@ export default function OnHandScreen({ route, navigation }) {
           ))}
           {memo.content ? <Text style={s.bodyText}>{memo.content}</Text> : null}
         </View>
+
+        {memo.memoType === 'reimbursement' && <ReimbursementDetailCard data={memo.reimbursement} />}
 
         {/* ── LAMPIRAN MEMO (view-only) ── */}
         <Text style={s.sectionLabel}>LAMPIRAN MEMO</Text>

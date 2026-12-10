@@ -128,7 +128,7 @@ function DashboardStack() {
       <Stack.Screen name="MemoList"   component={MemoListScreen}   options={({ route }) => sOpts(route.params?.menu || 'Memo')} />
       <Stack.Screen name="MemoDetail" component={MemoDetailScreen} options={sOpts('Detail Memo')} />
       <Stack.Screen name="OnHand"     component={OnHandScreen}     options={sOpts('On Hand')} />
-      <Stack.Screen name="MemoForm"   component={MemoFormScreen}   options={({ route }) => sOpts(route.params?.memoId ? 'Edit Memo' : 'Buat Memo')} />
+      <Stack.Screen name="MemoForm"   component={MemoFormScreen}   options={({ route }) => sOpts(route.params?.memoId ? 'Edit Memo' : route.params?.memoType === 'reimbursement' ? 'Buat Reimbursement' : 'Buat Open Memo')} />
     </Stack.Navigator>
   );
 }
@@ -140,7 +140,7 @@ function MemoStack() {
       <Stack.Screen name="MemoList"   component={MemoListScreen}   options={({ route }) => sOpts(route.params?.menu || 'Memo')} />
       <Stack.Screen name="MemoDetail" component={MemoDetailScreen} options={sOpts('Detail Memo')} />
       <Stack.Screen name="OnHand"     component={OnHandScreen}     options={sOpts('On Hand')} />
-      <Stack.Screen name="MemoForm"   component={MemoFormScreen}   options={({ route }) => sOpts(route.params?.memoId ? 'Edit Memo' : 'Buat Memo')} />
+      <Stack.Screen name="MemoForm"   component={MemoFormScreen}   options={({ route }) => sOpts(route.params?.memoId ? 'Edit Memo' : route.params?.memoType === 'reimbursement' ? 'Buat Reimbursement' : 'Buat Open Memo')} />
     </Stack.Navigator>
   );
 }

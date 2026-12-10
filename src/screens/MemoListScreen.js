@@ -1,16 +1,18 @@
 // src/screens/MemoListScreen.js
-import React from 'react';
+import React, { useState } from 'react';
 import { View, FlatList, StyleSheet, Text } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { filterByMenu } from '../data';
 import { C } from '../utils/theme';
 import MemoCard from '../components/MemoCard';
 import { PrimaryBtn, EmptyState } from '../components/UI';
+import MemoTypeModal from '../components/MemoTypeModal';
 
 export default function MemoListScreen({ route, navigation }) {
   const { menu } = route.params;
   const { memos, user } = useAuth();
   const list = filterByMenu(memos, menu, user);
+  const [pickTypeOpen, setPickTypeOpen] = useState(false);
 
   const handleTap = (m) => {
     if (menu === 'On Hand') {
@@ -23,7 +25,8 @@ export default function MemoListScreen({ route, navigation }) {
   };
 
   return (
-    <FlatList
+    <>
+      <FlatList
       data={list}
       keyExtractor={item => String(item.id)}
       contentContainerStyle={s.list}
@@ -31,7 +34,7 @@ export default function MemoListScreen({ route, navigation }) {
       ListHeaderComponent={
         menu === 'Draft' ? (
           <View style={{ marginBottom: 8 }}>
-            <PrimaryBtn label="+ Buat Memo Baru" onPress={() => navigation.navigate('MemoForm', {})} />
+            <PrimaryBtn label="+ Buat Memo Baru" onPress={() => setPickTypeOpen(true)} />
           </View>
         ) : null
       }
@@ -39,7 +42,7 @@ export default function MemoListScreen({ route, navigation }) {
         <EmptyState
           message={`Tidak ada memo di ${menu}`}
           action={menu === 'Draft'
-            ? <PrimaryBtn label="Buat Memo Baru" onPress={() => navigation.navigate('MemoForm', {})} />
+            ? <PrimaryBtn label="Buat Memo Baru" onPress={() => setPickTypeOpen(true)} />
             : null}
         />
       }
@@ -47,6 +50,12 @@ export default function MemoListScreen({ route, navigation }) {
         <MemoCard memo={item} menu={menu} onPress={() => handleTap(item)} />
       )}
     />
+      <MemoTypeModal
+        visible={pickTypeOpen}
+        onClose={() => setPickTypeOpen(false)}
+        onSelect={(memoType) => navigation.navigate('MemoForm', { memoType })}
+      />
+    </>
   );
 }
 

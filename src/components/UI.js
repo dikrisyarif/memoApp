@@ -123,7 +123,13 @@ export function Field({ label, value, onChangeText, placeholder, readOnly, multi
 // ── BottomSheet Modal ─────────────────────────────────────
 export function BottomSheet({ visible, onClose, title, children }) {
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal
+      visible={visible}
+      transparent
+      animationType="slide"
+      statusBarTranslucent
+      onRequestClose={onClose}
+    >
       <View style={s.modalWrap}>
         <TouchableOpacity style={s.overlay} activeOpacity={1} onPress={onClose} />
         <View style={s.sheet}>
@@ -239,19 +245,25 @@ const s = StyleSheet.create({
   modalWrap: { flex: 1 },
   overlay: {
     position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-    backgroundColor: 'rgba(15,23,42,0.5)',
+    backgroundColor: 'transparent',
   },
   sheet: {
     position: 'absolute', bottom: 0, left: 0, right: 0,
     backgroundColor: C.white,
     borderTopLeftRadius: 24, borderTopRightRadius: 24,
+    borderTopWidth: 1, borderLeftWidth: 1, borderRightWidth: 1,
+    borderColor: C.border,
     padding: 20, paddingBottom: Platform.OS === 'ios' ? 36 : 24,
     maxHeight: '88%',
-    ...Shadow.lg,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 16,
+    elevation: 12,
   },
   sheetHandle: {
     width: 40, height: 4, borderRadius: 2,
-    backgroundColor: C.border, alignSelf: 'center', marginBottom: 18,
+    backgroundColor: C.border, alignSelf: 'center', marginBottom: 16,
   },
   sheetTitle: { fontSize: 17, fontWeight: '700', color: C.text, marginBottom: 16 },
 

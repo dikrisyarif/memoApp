@@ -45,15 +45,16 @@ export function AuthProvider({ children }) {
       if (idx >= 0) {
         const n = [...ms]; n[idx] = updated; return n;
       }
-      return [...ms, { ...updated, id: Date.now() }];
+      return [...ms, { ...updated, id: updated.id || Date.now() }];
     });
   };
 
   const handleOnHandAction = (memoId, action, reason, addAttach) => {
     setMemos(ms => ms.map(m => {
       if (m.id !== memoId) return m;
-      const steps = m.approvalSteps.map(s => {
-        if (s.name === user.name && s.status === 'pending') {
+      const targetIdx = m.approvalSteps.findIndex(s => s.name === user.name && s.status === 'pending');
+      const steps = m.approvalSteps.map((s, idx) => {
+        if (idx === targetIdx) {
           const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
           return { ...s, status: action === 'approve' ? 'approved' : 'rejected', note: reason, date: now, addAttach };
         }

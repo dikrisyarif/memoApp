@@ -1,11 +1,12 @@
 // src/screens/MemoMenuScreen.js
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../context/AuthContext';
 import { filterByMenu } from '../data';
 import { C, Colors, Shadow, Radius } from '../utils/theme';
 import { Divider } from '../components/UI';
+import MemoTypeModal from '../components/MemoTypeModal';
 
 const MENUS = [
   { key: 'Inbox',       emoji: '📥', color: Colors.primary,       bg: Colors.primaryLight, desc: 'Full approved, ditujukan ke Anda' },
@@ -19,6 +20,7 @@ const MENUS = [
 export default function MemoMenuScreen({ navigation }) {
   const { memos, user } = useAuth();
   const insets = useSafeAreaInsets();
+  const [pickTypeOpen, setPickTypeOpen] = useState(false);
 
   return (
     <ScrollView
@@ -64,10 +66,15 @@ export default function MemoMenuScreen({ navigation }) {
       <TouchableOpacity
         style={[s.createBtn, Shadow.blue]}
         activeOpacity={0.88}
-        onPress={() => navigation.navigate('MemoForm', {})}
+        onPress={() => setPickTypeOpen(true)}
       >
         <Text style={s.createBtnText}>✏  Buat Memo Baru</Text>
       </TouchableOpacity>
+      <MemoTypeModal
+        visible={pickTypeOpen}
+        onClose={() => setPickTypeOpen(false)}
+        onSelect={(memoType) => navigation.navigate('MemoForm', { memoType })}
+      />
     </ScrollView>
   );
 }
