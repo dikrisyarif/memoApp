@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Memo App",
+    "slug": "memo-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.binzik.memoapp",
+      "versionCode": 1,
+      "edgeToEdgeEnabled": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-192.png",
+        "backgroundColor": "#1A56DB"
+      },
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.INTERNET"
+      ]
+    },
+    "plugins": [
+      "expo-document-picker",
+      [
+        "expo-file-system",
+        {
+          "photosPermission": "Izinkan akses galeri untuk upload lampiran"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "da509bc6-8769-4c0a-91ca-68835279b1e1"
+      }
+    },
+    "owner": "ara76"
+  }
+}
